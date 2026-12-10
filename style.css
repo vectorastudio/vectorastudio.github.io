@@ -113,7 +113,7 @@ p{margin:0 0 1em}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .hero-art{width:100%;height:auto;border-radius:28px;box-shadow:0 30px 70px -34px #1a1c2a88}
-.cats{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.cats{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .cat{display:block;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
 .cat:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px #1a1c2a88}
 .cat img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -123,3 +123,23 @@ p{margin:0 0 1em}
 .filters a:hover{background:var(--navy);color:#fff}
 .cat-sec{padding-top:34px}
 .cat-sec h2{font-size:clamp(22px,2.6vw,30px)}
+
+.tile span small{display:block;color:var(--soft);font-weight:500;font-size:13px}
+.lb figure{margin:0;text-align:center;max-width:min(1100px,86vw)}
+.lb figure img{max-height:80vh;margin:0 auto;border-radius:14px;background:#fff}
+.lb figcaption{color:#fff;margin-top:12px;font-size:15px}
+.lb figcaption a{color:var(--teal2)}
+.lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;font-size:26px;cursor:pointer;background:#fff}
+.lb .nav-b{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:#ffffffe6;font-size:30px;cursor:pointer;z-index:2}
+.lb .prev{left:14px}.lb .next{right:14px}
+
+/* home hero: wrap photo with navy overlay */
+.hA{position:relative;min-height:640px;display:flex;align-items:center;background:#0d1330 url(work/p08-01.jpg) center/cover}
+.hA::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1330f2 0%,#0d1330cc 45%,#0d133033 100%)}
+.hA .wrap{position:relative;width:100%;padding-block:64px}
+.hA h1{color:#fff;max-width:13em}
+.hA .lead{color:#c9d2ee;font-size:18px;max-width:32em}
+.hA .kicker{color:#45e6e3}
+.hA .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:#e6ecff}
+.hA .trust b{color:#fff}
+@media(max-width:700px){.hA{min-height:0}.hA::before{background:#0d1330d9}}

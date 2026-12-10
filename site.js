@@ -34,38 +34,41 @@ fl.setAttribute('aria-label', 'Chat on WhatsApp'); fl.style.color = '#fff'; fl.i
 document.body.appendChild(fl);
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; a.insertAdjacentHTML('afterbegin', WA_ICON); });
 
-// portfolio
-const WORK = [
-  ['vec','vec-01','Dragon esports logo, raster to vector'],['vec','vec-02','Blast Lab logo redraw'],['vec','vec-03','Raices Hispanas mascot redraw'],['vec','vec-04','Sieggy badge, rebuilt in vector'],['vec','vec-05','The Swing Refinery emblem'],['vec','vec-06','Matrix Automotive logo redraw'],['vec','vec-07','Coat of arms, hand traced'],['vec','vec-08','Elite Transport truck logo'],
-  ['trace','trace-01','Photo to vector illustration'],['trace','trace-02','Looney Dunes patch'],['trace','trace-03','Beach Weekend Coffee badge'],['trace','trace-05','Packaging art traced to vector'],['trace','trace-06','British Virgin Islands crest'],['trace','trace-08','Short Haul truck emblem'],
-  ['logo','logo-01','Built 4 This fitness mascot'],['logo','logo-02','True Grit wordmark'],['logo','logo-03','Contract Supply logo'],['logo','logo-05','Bull mark brand system'],['logo','logo-07','JDH Logistics logo'],['logo','logo-08','Metrica logo'],
-  ['brand','brand-01','Movalt brand identity'],['brand','brand-03','Chicky Bunch brand identity'],['brand','brand-04','Buildify brand identity'],['brand','brand-06','Catco brand identity'],
-  ['pack','pack-01','Gummies bottle label'],['pack','pack-02','Probiotic supplement range'],['pack','pack-07','Keto gummies packaging'],['pack','pack-08','CBD gummies label'],
-  ['tee','tee-01','Basketball skeleton tee'],['tee','tee-02','Comic hero tee art'],['tee','tee-05','Muscle car illustration'],['tee','tee-06','GTR R35 tee graphic'],
-  ['portrait','portrait-01','Vector portrait'],['portrait','portrait-02','Caricature portrait'],['portrait','portrait-04','Astronaut portrait'],['portrait','portrait-05','Detailed vector portrait'],
-  ['line','line-01','Sports car line art'],['line','line-03','Motorcycle line art'],['line','line-05','Geometric lion line art'],['line','line-08','SUV line art'],
-  ['print','card-03','Stationery set'],['print','card-05','Business card design'],['print','card-06','Auto business cards'],['print','card-08','Corporate business cards'],['print','flyer-01','Tri-fold brochure'],['print','flyer-02','Promo flyers'],['print','flyer-06','Relocation flyer'],['print','flyer-07','Real estate flyer']
+// portfolio: every project comes from behance.net/vectorastudio
+const BE = 'https://www.behance.net/gallery/';
+const P = [
+ ['01','Vector Tracing & Logo Vectorization','trace',32,'259097719'],
+ ['09','Minimal Logo Redesigns','logo',16,'259657745'],['10','Minimal Logo Redesigns Vol. 2','logo',16,'259662965'],['21','Mascot Logo Redesigns','logo',16,'259717363'],
+ ['11','Brand Guidelines: 20 Visual Identities','brand',16,'259667875'],['19','Brand Identity: Logos, Signage & Vehicle Wraps','brand',6,'259698417'],
+ ['08','Vehicle Wraps','large',10,'259653397'],['02','Trade Show Booths & Exhibitions','large',12,'259652987'],['03','Storefront & Wayfinding Signage','large',10,'259653065'],['06','Outdoor Banners','large',10,'259653371'],['05','Interior Graphics & Decor','large',10,'259653273'],['15','Print, Signage & Exhibition Studies','large',7,'259681543'],
+ ['04','Print Design Concepts','print',10,'259653247'],['07','Catalogue Design','print',10,'259653395'],['20','Business Card Redesigns','print',15,'259706153'],['24','Flyers, Brochures & Price Lists','print',16,'259718763'],['23','Menu Design','print',16,'259718615'],['22','Poster Design','print',13,'259718523'],
+ ['12','Label & Packaging Redesigns','pack',16,'259668993'],['16','T-shirt & Merchandise','pack',16,'259684517'],['13','Print & Apparel Studies','pack',6,'259670715'],
+ ['33','Vector Portraits','illus',16,'259744739'],['28','Character Illustration','illus',16,'259728507'],['26','Brand Illustration & Campaign Art','illus',15,'259728393'],['30','Isometric Illustration','illus',16,'259744595'],['31','Line Art: Architecture & Products','illus',16,'259744673'],['27','CNC & Laser Cutting Linework','illus',16,'259728447'],['32','Illustrated Maps','illus',16,'259744687'],['29','Infographic Illustration','illus',16,'259744537'],['14','Digital, Portrait & Technical Studies','illus',7,'259671149'],
+ ['17','Social Media Campaigns','digital',16,'259689071'],['18','Social Media Covers','digital',13,'259691127'],['34','Website Design','digital',16,'259744779'],['35','Website Hero Illustration','digital',16,'259744781'],['25','Photo Editing & Retouching','digital',15,'259727833']
 ];
-const CATS = {all:'All work',vec:'Vectorize / redraw',trace:'Vector tracing',logo:'Logo design',brand:'Brand identity',pack:'Packaging',tee:'T-shirt art',portrait:'Portraits',line:'Line art',print:'Print & stationery'};
-const COVER = {vec:'vec-01',trace:'trace-03',logo:'logo-01',brand:'brand-04',pack:'pack-02',tee:'tee-06',portrait:'portrait-02',line:'line-03',print:'card-06'};
-const keys = Object.keys(CATS).filter(k => k !== 'all');
-const count = k => WORK.filter(w => w[0] === k).length;
-const tile = w => `<button class="tile" data-src="img/${w[1]}.jpg" data-cap="${w[2]}"><img loading="lazy" src="img/${w[1]}.jpg" alt="${w[2]}"><span>${w[2]}</span></button>`;
+const CATS = {trace:'Vector tracing',logo:'Logo design',brand:'Brand identity',large:'Large-format & signage',print:'Print design',pack:'Packaging & apparel',illus:'Illustration',digital:'Social, web & photo'};
+const COVER = {trace:'01',logo:'21',brand:'19',large:'08',print:'23',pack:'12',illus:'30',digital:'17'};
+const keys = Object.keys(CATS);
+const byCat = k => P.filter(p => p[2] === k);
+const pad = n => String(n).padStart(2,'0');
 
 const cats = document.getElementById('cats');
-if (cats) cats.innerHTML = keys.map(k => `<a class="cat" href="portfolio.html#${k}"><img loading="lazy" src="img/${COVER[k]}.jpg" alt=""><span><b>${CATS[k]}</b><small>${count(k)} projects →</small></span></a>`).join('');
+if (cats) cats.innerHTML = keys.map(k => `<a class="cat" href="portfolio.html#${k}"><img loading="lazy" src="work/t${COVER[k]}.jpg" alt=""><span><b>${CATS[k]}</b><small>${byCat(k).length} project${byCat(k).length>1?'s':''} →</small></span></a>`).join('');
 
 const secs = document.getElementById('sections');
 if (secs) {
   document.getElementById('jump').innerHTML = keys.map(k => `<a href="#${k}">${CATS[k]}</a>`).join('');
-  secs.innerHTML = keys.map(k => `<section class="cat-sec" id="${k}"><h2>${CATS[k]}</h2><div class="tiles">${WORK.filter(w => w[0] === k).map(tile).join('')}</div></section>`).join('');
+  secs.innerHTML = keys.map(k => `<section class="cat-sec" id="${k}"><h2>${CATS[k]}</h2><div class="tiles">${byCat(k).map(p => `<button class="tile" data-p="${p[0]}"><img loading="lazy" src="work/t${p[0]}.jpg" alt="${p[1]}"><span>${p[1]}<small>${p[3]} images</small></span></button>`).join('')}</div></section>`).join('');
   const lb = document.createElement('div');
-  lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label','Image preview');
-  lb.innerHTML = '<button aria-label="Close">×</button><div><img alt=""><p></p></div>';
+  lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label','Project gallery');
+  lb.innerHTML = '<button class="x" aria-label="Close">×</button><button class="nav-b prev" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="nav-b next" aria-label="Next">›</button>';
   document.body.appendChild(lb);
-  const close = () => lb.classList.remove('open');
-  secs.addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t) return; lb.querySelector('img').src = t.dataset.src; lb.querySelector('p').textContent = t.dataset.cap; lb.classList.add('open'); lb.querySelector('button').focus(); });
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  let cur = null, i = 1;
+  const show = () => { lb.querySelector('img').src = `work/p${cur[0]}-${pad(i)}.jpg`; lb.querySelector('figcaption').innerHTML = `${cur[1]} · ${i} / ${cur[3]} · <a href="${BE}${cur[4]}" target="_blank" rel="noopener">View on Behance</a>`; };
+  const step = d => { i = (i - 1 + d + cur[3]) % cur[3] + 1; show(); };
+  const close = () => { lb.classList.remove('open'); cur = null; };
+  secs.addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t) return; cur = P.find(p => p[0] === t.dataset.p); i = 1; show(); lb.classList.add('open'); lb.querySelector('.x').focus(); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('x')) close(); else if (e.target.classList.contains('prev')) step(-1); else if (e.target.classList.contains('next')) step(1); });
+  document.addEventListener('keydown', e => { if (!cur) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 }
 }
