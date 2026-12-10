@@ -47,13 +47,13 @@ const P = [
  ['17','Social Media Campaigns','digital',16,'259689071'],['18','Social Media Covers','digital',13,'259691127'],['34','Website Design','digital',16,'259744779'],['35','Website Hero Illustration','digital',16,'259744781'],['25','Photo Editing & Retouching','digital',15,'259727833']
 ];
 const CATS = {trace:'Vector tracing',logo:'Logo design',brand:'Brand identity',large:'Large-format & signage',print:'Print design',pack:'Packaging & apparel',illus:'Illustration',digital:'Social, web & photo'};
-const COVER = {trace:'01',logo:'21',brand:'10',large:'06',print:'23',pack:'12',illus:'30',digital:'17'};
+const COVER = {trace:'work/t01.jpg',logo:'img/cat-logo.jpg',brand:'work/t10.jpg',large:'work/t06.jpg',print:'img/cat-print.jpg',pack:'img/cat-pack.jpg',illus:'img/cat-illus.jpg',digital:'work/t17.jpg'};
 const keys = Object.keys(CATS);
 const byCat = k => P.filter(p => p[2] === k);
 const pad = n => String(n).padStart(2,'0');
 
 const cats = document.getElementById('cats');
-if (cats) cats.innerHTML = keys.map(k => `<a class="cat" href="portfolio.html#${k}"><img loading="lazy" src="work/t${COVER[k]}.jpg" alt=""><span><b>${CATS[k]}</b><small>${byCat(k).length} project${byCat(k).length>1?'s':''} →</small></span></a>`).join('');
+if (cats) cats.innerHTML = keys.map(k => `<a class="cat" href="portfolio.html#${k}"><img loading="lazy" src="${COVER[k]}" alt=""><span><b>${CATS[k]}</b><small>${byCat(k).length} project${byCat(k).length>1?'s':''} →</small></span></a>`).join('');
 
 const secs = document.getElementById('sections');
 if (secs) {
