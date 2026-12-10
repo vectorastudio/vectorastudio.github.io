@@ -74,7 +74,7 @@ p{margin:0 0 1em}
 /* portfolio */
 .tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .tile{margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:zoom-in;padding:0;text-align:left;font:inherit;color:inherit}
-.tile img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;transition:transform .3s}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff;transition:transform .3s}
 .tile:hover img{transform:scale(1.04)}
 .tile span{display:block;padding:10px 14px;font-size:14px;font-weight:600}
 .tile:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
@@ -143,3 +143,19 @@ p{margin:0 0 1em}
 .hA .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:#e6ecff}
 .hA .trust b{color:#fff}
 @media(max-width:700px){.hA{min-height:0}.hA::before{background:#0d1330d9}}
+
+.feat{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px}
+.feat a{position:relative;overflow:hidden;border-radius:var(--r);background:#0d1330}
+.feat a:first-child{grid-column:span 2;grid-row:span 2}
+.feat a:nth-child(4),.feat a:nth-child(5),.feat a:nth-child(6){grid-column:span 2}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.feat a:hover img{transform:scale(1.05)}
+.feat span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(transparent,#0d1330d9)}
+@media(max-width:800px){.feat{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.feat a:nth-child(n+2){grid-column:span 1}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.chips.dark span{background:#0d1330;color:#fff;border-color:#0d1330}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq details p{color:var(--soft);margin:10px 0 0}

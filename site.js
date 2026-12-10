@@ -23,7 +23,7 @@ if (foot) {
     <div><a class="brand" href="index.html"><img src="logo.jpg" alt="">Vectora <b>Studio</b></a>
       <p class="soft" style="margin-top:10px">From pixels to perfection. Hand-redrawn vector files and print-ready artwork for print shops, agencies and brands.</p></div>
     <div><h3>Pages</h3>${pages.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}<a href="book.html">Book a free consultation</a></div>
-    <div><h3>Contact</h3><a href="${WA}" target="_blank" rel="noopener">WhatsApp: +92 303 6984551</a><a href="mailto:vectorastudio55@gmail.com">vectorastudio55@gmail.com</a><span class="soft">Lahore, Pakistan · Remote for USA, UK &amp; Europe</span></div>
+    <div><h3>Contact</h3><a href="tel:+923036984551">Phone: +92 303 6984551</a><a href="${WA}" target="_blank" rel="noopener">WhatsApp: +92 303 6984551</a><a href="mailto:vectorastudio55@gmail.com">vectorastudio55@gmail.com</a><span class="soft">Lahore, Pakistan · Remote for USA, UK &amp; Europe</span></div>
     <div><h3>Find us</h3><a href="https://www.behance.net/vectorastudio" target="_blank" rel="noopener">Behance</a><a href="https://www.upwork.com/freelancers/muhammad50" target="_blank" rel="noopener">Upwork</a><a href="https://www.linkedin.com/in/muhammad-vectora/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/company/vectorastudio/" target="_blank" rel="noopener">LinkedIn page</a></div>
     <small>© ${new Date().getFullYear()} Vectora Studio. All rights reserved.</small></div>`;
 }
@@ -39,7 +39,7 @@ const BE = 'https://www.behance.net/gallery/';
 const P = [
  ['01','Vector Tracing & Logo Vectorization','trace',32,'259097719'],
  ['09','Minimal Logo Redesigns','logo',16,'259657745'],['10','Minimal Logo Redesigns Vol. 2','logo',16,'259662965'],['21','Mascot Logo Redesigns','logo',16,'259717363'],
- ['11','Brand Guidelines: 20 Visual Identities','brand',16,'259667875'],['19','Brand Identity: Logos, Signage & Vehicle Wraps','brand',6,'259698417'],
+ ['11','Brand Guidelines: 20 Visual Identities','brand',16,'259667875'],
  ['08','Vehicle Wraps','large',10,'259653397'],['02','Trade Show Booths & Exhibitions','large',12,'259652987'],['03','Storefront & Wayfinding Signage','large',10,'259653065'],['06','Outdoor Banners','large',10,'259653371'],['05','Interior Graphics & Decor','large',10,'259653273'],['15','Print, Signage & Exhibition Studies','large',7,'259681543'],
  ['04','Print Design Concepts','print',10,'259653247'],['07','Catalogue Design','print',10,'259653395'],['20','Business Card Redesigns','print',15,'259706153'],['24','Flyers, Brochures & Price Lists','print',16,'259718763'],['23','Menu Design','print',16,'259718615'],['22','Poster Design','print',13,'259718523'],
  ['12','Label & Packaging Redesigns','pack',16,'259668993'],['16','T-shirt & Merchandise','pack',16,'259684517'],['13','Print & Apparel Studies','pack',6,'259670715'],
@@ -47,7 +47,7 @@ const P = [
  ['17','Social Media Campaigns','digital',16,'259689071'],['18','Social Media Covers','digital',13,'259691127'],['34','Website Design','digital',16,'259744779'],['35','Website Hero Illustration','digital',16,'259744781'],['25','Photo Editing & Retouching','digital',15,'259727833']
 ];
 const CATS = {trace:'Vector tracing',logo:'Logo design',brand:'Brand identity',large:'Large-format & signage',print:'Print design',pack:'Packaging & apparel',illus:'Illustration',digital:'Social, web & photo'};
-const COVER = {trace:'01',logo:'21',brand:'19',large:'08',print:'23',pack:'12',illus:'30',digital:'17'};
+const COVER = {trace:'01',logo:'21',brand:'10',large:'06',print:'23',pack:'12',illus:'30',digital:'17'};
 const keys = Object.keys(CATS);
 const byCat = k => P.filter(p => p[2] === k);
 const pad = n => String(n).padStart(2,'0');
