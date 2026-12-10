@@ -176,3 +176,4 @@ p{margin:0 0 1em}
 .plist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .plist li:last-child{border:0}
 .plist b{white-space:nowrap;color:var(--teal)}
+.legal{max-width:760px}.legal h2{font-size:24px;margin:30px 0 8px}.legal p{color:var(--soft)}.legal a{color:var(--teal);font-weight:600}
