@@ -9,13 +9,18 @@
 <meta property="og:description" content="Vector tracing, logo redraws and print-ready artwork. Chat on WhatsApp to book your project.">
 <meta property="og:site_name" content="Vectora Studio">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vectorastudio.github.io/">
-<meta property="og:image" content="https://vectorastudio.github.io/logo.jpg">
+<meta property="og:url" content="https://vectorastudio.github.io/book.html">
+<meta property="og:image" content="https://vectorastudio.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
+/* VOICE: confident, short, studio-to-client.
+   IDEA: a vector artboard: a faint grid behind the logo, like an Illustrator canvas.
+   PICTURE: the Vectora logo tile on a periwinkle-to-aqua artboard grid.
+   COLOUR and TYPE: matched to the LinkedIn banner/photo: periwinkle #c7d6ed, near-white, aqua #8ccccc, navy ink #1a1c2a, teal #0e8f96; Archivo wide.
+   LAYOUT: one centred card column; logo, headline, intro, big WhatsApp button, services, proof, contact. */
 :root{color-scheme:light;--bg:#f3f7fc;--bg2:#ffffff;--ink:#1a1c2a;--soft:#4b5672;--teal:#0e8f96;--aqua:#8ccccc;--peri:#c7d6ed;--wa:#25d366;--line:#d6e1f0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -51,7 +56,9 @@ h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,6vw,50px);line-height:
 .links a:hover{border-color:var(--teal)}
 .end{text-align:center;padding:40px max(5vw,18px) 52px;background:linear-gradient(115deg,var(--peri),#f1f7fa 55%,var(--aqua))}
 .end p{color:var(--soft);font-size:14px;margin:14px 0 0}
-@media(prefers-reduced-motion:reduce){.wa{transition:none}}
+@media(prefers-reduced-motion:reduce){.wa{transition:none}.dash{animation:none!important}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dash{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease-out .2s forwards}
 </style>
 </head>
 <body>
@@ -102,7 +109,8 @@ h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,6vw,50px);line-height:
       <div><b>2,200+</b><span>jobs and orders</span></div>
     </div>
     <div class="links">
-      <a href="https://www.behance.net/vectorastudio" target="_blank" rel="noopener">Portfolio on Behance</a>
+      <a href="index.html">Vectora Studio website</a>
+      <a href="portfolio.html">Portfolio</a>
       <a href="https://www.upwork.com/freelancers/muhammad50" target="_blank" rel="noopener">Reviews on Upwork</a>
       <a href="https://www.linkedin.com/in/muhammad-vectora/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
