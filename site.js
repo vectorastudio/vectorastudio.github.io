@@ -87,6 +87,11 @@ const QS = [
   ['graphic','Graphic & print design','Print-ready marketing material',['Flyer or brochure','Menu design','Poster','Catalogue','Packaging & labels','T-shirt & merchandise']],
   ['large','Large-format & signage','Big prints that sell',['Banner','Storefront or wayfinding sign','Vehicle wrap','Trade show booth','Wall or interior graphics']],
   ['illus','Illustration','Custom vector illustration',['Vector portrait','Character or mascot','Isometric illustration','Line art','Illustrated map','Infographic']],
+  ['social','Social media management','Monthly posts and page management for brands',[
+    ['What you need',['Full page management','Post and story design only','Content calendar and planning','Captions and hashtags','Reels and short video editing','Profile and cover design']],
+    ['Platforms',['Instagram','Facebook','LinkedIn','TikTok','X (Twitter)','Pinterest']],
+    ['Posts per month',['8 posts','12 posts','20 posts','30 posts','Not sure yet']]
+  ]],
   ['plan','Monthly design support','For print shops and agencies',['Regular tracing & artwork','Dedicated designer']]
 ];
 const WA_NUM = '923036984551';

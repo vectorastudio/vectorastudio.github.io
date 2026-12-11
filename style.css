@@ -230,3 +230,5 @@ p{margin:0 0 1em}
 .post-cta h3{margin:0 0 4px;font-size:22px}
 .post-cta p{margin:0;color:var(--soft)}
 .post .back{text-decoration:none}
+.grid.g3.g7{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+@media(min-width:1000px){.grid.g3.g7{grid-template-columns:repeat(4,1fr)}}
