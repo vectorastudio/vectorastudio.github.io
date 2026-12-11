@@ -47,7 +47,7 @@ const P = [
  ['17','Social Media Campaigns','digital',16,'259689071'],['34','Website Design','digital',16,'259744779'],['35','Website Hero Illustration','digital',16,'259744781']
 ];
 const CATS = {trace:'Vector tracing',logo:'Logo design',brand:'Brand identity',large:'Large-format & signage',print:'Print design',pack:'Packaging & apparel',illus:'Illustration',digital:'Social, web & photo'};
-const COVER = {trace:'img/cat-trace.jpg',logo:'img/cat-logo3.jpg',brand:'work/t10.jpg',large:'work/t06.jpg',print:'img/cat-print.jpg',pack:'work/t16.jpg',illus:'img/cat-illus.jpg',digital:'work/t17.jpg'};
+const COVER = {trace:'img/cat-trace.jpg',logo:'img/cat-logo3.jpg',brand:'work/t10.jpg',large:'work/t06.jpg',print:'img/cat-print.jpg',pack:'work/t16.jpg',illus:'img/cat-illus2.jpg',digital:'work/t17.jpg'};
 const keys = Object.keys(CATS);
 const byCat = k => P.filter(p => p[2] === k);
 const pad = n => String(n).padStart(2,'0');
