@@ -202,3 +202,31 @@ p{margin:0 0 1em}
 @media(max-width:1100px){.top .hq{display:none}}
 .qz-g{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
 .qz-subs legend+.qz-g{margin-top:0}
+.posts{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.post-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 12px 30px -24px #1a1c2a66;transition:transform .2s}
+.post-card:hover{transform:translateY(-3px)}
+.post-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.post-card span{display:flex;flex-direction:column;gap:6px;padding:18px 20px 22px}
+.post-card small{color:var(--teal);font-weight:700;font-size:13px}
+.post-card b{font-size:19px;line-height:1.25}
+.post-card em{font-style:normal;color:var(--soft);font-size:15px}
+.post-hero h1{max-width:20em}
+.post-hero .kicker a{color:inherit;text-decoration:none}
+.post{max-width:760px}
+.post-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin-bottom:26px;background:#fff}
+.post p,.post li{font-size:17px;line-height:1.7}
+.post p{color:#2f3650}
+.post h2{font-size:clamp(22px,2.6vw,28px);margin:34px 0 10px}
+.post a{color:var(--teal);font-weight:600}
+.post .list{margin:8px 0 14px}
+.post .list li{padding:8px 0 8px 30px}
+.post .list li::before{top:16px}
+.steps-list{padding-left:22px}.steps-list li{margin:8px 0}
+.tbl{overflow-x:auto;margin:12px 0}
+.tbl table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--navy);color:#fff}
+.post-cta{margin-top:36px;background:#fff;border:1.5px dashed #b9cbe6;border-radius:var(--r);padding:24px}
+.post-cta h3{margin:0 0 4px;font-size:22px}
+.post-cta p{margin:0;color:var(--soft)}
+.post .back{text-decoration:none}
