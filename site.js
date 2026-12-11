@@ -10,8 +10,8 @@ if (top) {
   top.innerHTML = `<div class="wrap">
     <a class="brand" href="index.html"><img src="logo.jpg" alt="">Vectora <b>Studio</b></a>
     <button class="menu" aria-label="Menu" aria-expanded="false">☰</button>
-    <nav class="nav">${pages.map(([h,t]) => `<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-    <a class="btn btn-ghost hq" href="#quote" data-quote>Get a quote</a><a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a></div>`;
+    <nav class="nav">${pages.filter(([h]) => h !== 'index.html').map(([h,t]) => `<a href="${h}"${h===here?' aria-current="page"':''}>${t.replace('About us','About')}</a>`).join('')}<a class="nav-q" href="#quote" data-quote>Get a quote</a></nav>
+    <div class="top-cta"><a class="btn btn-dark hq" href="#quote" data-quote>Get a quote</a><a class="wa-ic" href="${WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA_ICON}</a></div></div>`;
   const m = top.querySelector('.menu'), n = top.querySelector('.nav');
   m.addEventListener('click', () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
 }
