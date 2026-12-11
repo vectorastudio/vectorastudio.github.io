@@ -11,7 +11,7 @@ if (top) {
     <a class="brand" href="index.html"><img src="logo.jpg" alt="">Vectora <b>Studio</b></a>
     <button class="menu" aria-label="Menu" aria-expanded="false">☰</button>
     <nav class="nav">${pages.map(([h,t]) => `<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-    <a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a></div>`;
+    <a class="btn btn-ghost hq" href="#quote" data-quote>Get a quote</a><a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a></div>`;
   const m = top.querySelector('.menu'), n = top.querySelector('.nav');
   m.addEventListener('click', () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
 }
@@ -71,4 +71,83 @@ if (secs) {
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('x')) close(); else if (e.target.classList.contains('prev')) step(-1); else if (e.target.classList.contains('next')) step(1); });
   document.addEventListener('keydown', e => { if (!cur) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 }
+}
+
+// "Get a quote" wizard: pick services, then details, then it opens WhatsApp with the request
+{
+const QS = [
+  ['trace','Vector tracing & redraw','Turn any logo or image into a clean vector',['Logo vectorization','Photo or image to vector','Low-quality logo redraw','AI art to vector','Embroidery-ready file','Screen print separations','Laser / CNC cut file']],
+  ['brand','Logo & branding','Logos and brand identity',['New logo design','Mascot logo','Logo redesign','Brand identity & guidelines','Business cards & stationery']],
+  ['web','Website design','Websites and online graphics',['New website','Landing page','Website redesign','Website illustrations','Social media graphics']],
+  ['graphic','Graphic & print design','Print-ready marketing material',['Flyer or brochure','Menu design','Poster','Catalogue','Packaging & labels','T-shirt & merchandise']],
+  ['large','Large-format & signage','Big prints that sell',['Banner','Storefront or wayfinding sign','Vehicle wrap','Trade show booth','Wall or interior graphics']],
+  ['illus','Illustration','Custom vector illustration',['Vector portrait','Character or mascot','Isometric illustration','Line art','Illustrated map','Infographic']],
+  ['plan','Monthly design support','For print shops and agencies',['Regular tracing & artwork','Dedicated designer']]
+];
+const WA_NUM = '923036984551';
+const m = document.createElement('div');
+m.className = 'qz'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-labelledby','qz-t');
+m.innerHTML = `<div class="qz-box">
+  <button class="qz-x" type="button" aria-label="Close">×</button>
+  <ol class="qz-steps"><li class="on">Services</li><li>Details</li><li>Contact</li></ol>
+  <div class="qz-p" data-s="1"><h2 id="qz-t">What do you need?</h2><p class="soft">Pick one or more.</p>
+    <div class="qz-main">${QS.map(q=>`<button type="button" class="qz-card" data-k="${q[0]}" aria-pressed="false"><b>${q[1]}</b><small>${q[2]}</small></button>`).join('')}</div></div>
+  <div class="qz-p" data-s="2" hidden><h2>Choose the work</h2><p class="soft">Select everything you need. You can pick more than one.</p><div class="qz-subs"></div></div>
+  <div class="qz-p" data-s="3" hidden><h2>Your details</h2><p class="soft">We reply with a quote within an hour.</p>
+    <form class="qz-f" novalidate>
+      <label>Full name *<input name="name" autocomplete="name" required></label>
+      <label>Email *<input name="email" type="email" autocomplete="email" required></label>
+      <label>WhatsApp or phone<input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label class="full">When do you need it?<select name="when"><option>As soon as possible</option><option>This week</option><option>This month</option><option>Flexible</option></select></label>
+      <label class="full">Project details<textarea name="msg" rows="3" placeholder="Sizes, colours, where it will be used, links to files…"></textarea></label>
+    </form></div>
+  <p class="qz-err" role="alert"></p>
+  <div class="qz-nav"><button type="button" class="btn btn-ghost qz-back" hidden>Back</button><span class="qz-count soft"></span><button type="button" class="btn btn-dark qz-next">Next</button></div>
+</div>`;
+document.body.appendChild(m);
+let step = 1; const main = new Set(); const subs = new Set();
+const $ = s => m.querySelector(s), err = $('.qz-err');
+const render = () => {
+  m.querySelectorAll('.qz-p').forEach(p => p.hidden = +p.dataset.s !== step);
+  m.querySelectorAll('.qz-steps li').forEach((li,i) => { li.classList.toggle('on', i < step); });
+  $('.qz-back').hidden = step === 1;
+  $('.qz-next').innerHTML = step === 3 ? WA_ICON + 'Send on WhatsApp' : 'Next';
+  $('.qz-next').classList.toggle('btn-wa', step === 3); $('.qz-next').classList.toggle('btn-dark', step !== 3);
+  const n = step === 1 ? main.size : subs.size;
+  $('.qz-count').textContent = step < 3 && n ? `${n} selected` : '';
+  err.textContent = '';
+  if (step === 2) {
+    $('.qz-subs').innerHTML = QS.filter(q => main.has(q[0])).map(q => `<fieldset><legend>${q[1]}</legend><div class="qz-chips">${q[3].map(s => { const v = q[1]+': '+s; return `<button type="button" class="qz-chip" data-v="${v}" aria-pressed="${subs.has(v)}">${s}</button>`; }).join('')}</div></fieldset>`).join('');
+  }
+};
+const open = (pre) => { step = 1; if (pre) { main.add(pre); m.querySelector(`.qz-card[data-k="${pre}"]`)?.setAttribute('aria-pressed','true'); } render(); m.classList.add('open'); document.body.style.overflow='hidden'; $('.qz-x').focus(); };
+const close = () => { m.classList.remove('open'); document.body.style.overflow=''; };
+m.addEventListener('click', e => {
+  if (e.target === m || e.target.closest('.qz-x')) return close();
+  const c = e.target.closest('.qz-card');
+  if (c) { const k = c.dataset.k; main.has(k) ? main.delete(k) : main.add(k); c.setAttribute('aria-pressed', main.has(k)); [...subs].forEach(v => { if (!QS.some(q => main.has(q[0]) && v.startsWith(q[1]+': '))) subs.delete(v); }); render(); return; }
+  const ch = e.target.closest('.qz-chip');
+  if (ch) { const v = ch.dataset.v; subs.has(v) ? subs.delete(v) : subs.add(v); ch.setAttribute('aria-pressed', subs.has(v)); $('.qz-count').textContent = subs.size ? `${subs.size} selected` : ''; err.textContent=''; return; }
+  if (e.target.closest('.qz-back')) { step--; render(); return; }
+  if (e.target.closest('.qz-next')) {
+    if (step === 1 && !main.size) { err.textContent = 'Please choose at least one service.'; return; }
+    if (step === 2 && !QS.filter(q => main.has(q[0])).every(q => [...subs].some(v => v.startsWith(q[1]+': ')))) { err.textContent = 'Please pick at least one option in each service.'; return; }
+    if (step < 3) { step++; render(); return; }
+    const f = $('.qz-f'), d = Object.fromEntries(new FormData(f));
+    if (!d.name.trim()) { err.textContent = 'Please enter your name.'; f.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) { err.textContent = 'Please enter a valid email.'; f.email.focus(); return; }
+    const lines = ['Hi Vectora Studio, I would like a quote.', '', '*Services*'];
+    QS.filter(q => main.has(q[0])).forEach(q => { lines.push(`• ${q[1]}: ${[...subs].filter(v => v.startsWith(q[1]+': ')).map(v => v.slice(q[1].length+2)).join(', ')}`); });
+    lines.push('', `*Timeline:* ${d.when}`);
+    if (d.msg.trim()) lines.push(`*Details:* ${d.msg.trim()}`);
+    lines.push('', `*Name:* ${d.name.trim()}`, `*Email:* ${d.email.trim()}`);
+    if (d.phone.trim()) lines.push(`*Phone:* ${d.phone.trim()}`);
+    if (d.company.trim()) lines.push(`*Company:* ${d.company.trim()}`);
+    window.open('https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    m.querySelector('.qz-box').innerHTML = `<button class="qz-x" type="button" aria-label="Close">×</button><div class="qz-done"><div class="ok">✓</div><h2>Almost done</h2><p class="soft">WhatsApp has opened with your request. Press <b>send</b> there and we will reply within an hour.</p><p class="soft">No WhatsApp? <a href="mailto:vectorastudio55@gmail.com?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(lines.join('\n'))}">Send it by email instead</a>.</p></div>`;
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) close(); });
+document.addEventListener('click', e => { const t = e.target.closest('[data-quote]'); if (!t) return; e.preventDefault(); open(t.dataset.quote || ''); });
 }
