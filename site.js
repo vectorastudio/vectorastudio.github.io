@@ -78,7 +78,12 @@ if (secs) {
 const QS = [
   ['trace','Vector tracing & redraw','Turn any logo or image into a clean vector',['Logo vectorization','Photo or image to vector','Low-quality logo redraw','AI art to vector','Embroidery-ready file','Screen print separations','Laser / CNC cut file']],
   ['brand','Logo & branding','Logos and brand identity',['New logo design','Mascot logo','Logo redesign','Brand identity & guidelines','Business cards & stationery']],
-  ['web','Website design','Websites and online graphics',['New website','Landing page','Website redesign','Website illustrations','Social media graphics']],
+  ['web','Website design & development','New sites, redesigns and stores',[
+    ['Project type',['New website','Website redesign','Clone or copy a website','Landing page','Online store (e-commerce)','Fix or update my website','Ongoing maintenance']],
+    ['Platform',['WordPress','Wix','GoHighLevel (GHL)','Shopify','Webflow','Squarespace','Custom code (HTML, React…)','Not sure, advise me']],
+    ['What you need',['Design only (Figma / mockup)','Front-end only','Full website (front-end + back-end)','Back-end / database / API','Payment and booking setup','SEO and speed setup']],
+    ['Number of pages',['1 page','2–5 pages','6–10 pages','10+ pages']]
+  ]],
   ['graphic','Graphic & print design','Print-ready marketing material',['Flyer or brochure','Menu design','Poster','Catalogue','Packaging & labels','T-shirt & merchandise']],
   ['large','Large-format & signage','Big prints that sell',['Banner','Storefront or wayfinding sign','Vehicle wrap','Trade show booth','Wall or interior graphics']],
   ['illus','Illustration','Custom vector illustration',['Vector portrait','Character or mascot','Isometric illustration','Line art','Illustrated map','Infographic']],
@@ -118,7 +123,8 @@ const render = () => {
   $('.qz-count').textContent = step < 3 && n ? `${n} selected` : '';
   err.textContent = '';
   if (step === 2) {
-    $('.qz-subs').innerHTML = QS.filter(q => main.has(q[0])).map(q => `<fieldset><legend>${q[1]}</legend><div class="qz-chips">${q[3].map(s => { const v = q[1]+': '+s; return `<button type="button" class="qz-chip" data-v="${v}" aria-pressed="${subs.has(v)}">${s}</button>`; }).join('')}</div></fieldset>`).join('');
+    const chips = (q, list, g) => `<div class="qz-chips">${list.map(s => { const v = q[1]+': '+(g ? g+' | ' : '')+s; return `<button type="button" class="qz-chip" data-v="${v}" aria-pressed="${subs.has(v)}">${s}</button>`; }).join('')}</div>`;
+    $('.qz-subs').innerHTML = QS.filter(q => main.has(q[0])).map(q => `<fieldset><legend>${q[1]}</legend>${Array.isArray(q[3][0]) ? q[3].map(([g,list]) => `<p class="qz-g">${g}</p>${chips(q,list,g)}`).join('') : chips(q,q[3])}</fieldset>`).join('');
   }
 };
 const open = (pre) => { step = 1; if (pre) { main.add(pre); m.querySelector(`.qz-card[data-k="${pre}"]`)?.setAttribute('aria-pressed','true'); } render(); m.classList.add('open'); document.body.style.overflow='hidden'; $('.qz-x').focus(); };
@@ -138,7 +144,11 @@ m.addEventListener('click', e => {
     if (!d.name.trim()) { err.textContent = 'Please enter your name.'; f.name.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) { err.textContent = 'Please enter a valid email.'; f.email.focus(); return; }
     const lines = ['Hi Vectora Studio, I would like a quote.', '', '*Services*'];
-    QS.filter(q => main.has(q[0])).forEach(q => { lines.push(`• ${q[1]}: ${[...subs].filter(v => v.startsWith(q[1]+': ')).map(v => v.slice(q[1].length+2)).join(', ')}`); });
+    QS.filter(q => main.has(q[0])).forEach(q => {
+      const picked = [...subs].filter(v => v.startsWith(q[1]+': ')).map(v => v.slice(q[1].length+2));
+      if (Array.isArray(q[3][0])) { lines.push(`• ${q[1]}`); q[3].forEach(([g]) => { const p = picked.filter(v => v.startsWith(g+' | ')).map(v => v.slice(g.length+3)); if (p.length) lines.push(`   - ${g}: ${p.join(', ')}`); }); }
+      else lines.push(`• ${q[1]}: ${picked.join(', ')}`);
+    });
     lines.push('', `*Timeline:* ${d.when}`);
     if (d.msg.trim()) lines.push(`*Details:* ${d.msg.trim()}`);
     lines.push('', `*Name:* ${d.name.trim()}`, `*Email:* ${d.email.trim()}`);

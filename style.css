@@ -200,3 +200,5 @@ p{margin:0 0 1em}
 .qz-done a{color:var(--teal);font-weight:700}
 @media(max-width:600px){.qz{padding:0;place-items:end stretch}.qz-box{border-radius:22px 22px 0 0;max-height:94vh;padding:22px 18px 14px}.qz-f{grid-template-columns:1fr}.qz-main{grid-template-columns:1fr}}
 @media(max-width:1100px){.top .hq{display:none}}
+.qz-g{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.qz-subs legend+.qz-g{margin-top:0}
